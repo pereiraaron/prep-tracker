@@ -6,6 +6,7 @@ import {
   BarChart3,
   Archive,
   Shuffle,
+  Users,
   Settings,
   LogOut,
   Sun,
@@ -25,6 +26,7 @@ const navItems = [
   { to: "/questions", icon: BookOpen, label: "Questions" },
   { to: "/backlog", icon: Archive, label: "Backlog" },
   { to: "/revision", icon: Shuffle, label: "Revision" },
+  { to: "/interviews", icon: Users, label: "Interviews" },
   { to: "/stats", icon: BarChart3, label: "Stats" },
   { to: "/settings", icon: Settings, label: "Settings" },
 ];

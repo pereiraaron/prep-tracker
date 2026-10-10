@@ -33,6 +33,7 @@ const SettingsPage = lazy(() => import("@pages/SettingsPage"));
 const RegisterPage = lazy(() => import("@pages/RegisterPage"));
 const AuthCallbackPage = lazy(() => import("@pages/AuthCallbackPage"));
 const RevisionPage = lazy(() => import("@pages/RevisionPage"));
+const InterviewsPage = lazy(() => import("@pages/InterviewsPage"));
 const NotFound = lazy(() => import("@pages/NotFound"));
 
 const PageLoader = () => (
@@ -67,6 +68,7 @@ const App = () => (
               <Route path="/backlog" element={<ProtectedRoute><BacklogPage /></ProtectedRoute>} />
               <Route path="/stats" element={<ProtectedRoute><StatsPage /></ProtectedRoute>} />
               <Route path="/revision" element={<ProtectedRoute><RevisionPage /></ProtectedRoute>} />
+              <Route path="/interviews" element={<ProtectedRoute><InterviewsPage /></ProtectedRoute>} />
               <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>

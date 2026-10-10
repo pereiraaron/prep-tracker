@@ -47,4 +47,13 @@ export const queryKeys = {
     infinite: (params: object) =>
       [...queryKeys.backlog.all, "infinite", stableKey(params)] as const,
   },
+  interviews: {
+    all: ["interviews"] as const,
+    list: (params: object) => [...queryKeys.interviews.all, "list", stableKey(params)] as const,
+    stats: () => [...queryKeys.interviews.all, "stats"] as const,
+  },
+  applications: {
+    all: ["applications"] as const,
+    list: () => [...queryKeys.applications.all, "list"] as const,
+  },
 };
