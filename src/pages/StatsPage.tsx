@@ -1,12 +1,13 @@
 import usePageTitle from "@hooks/usePageTitle";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import Layout from "@components/Layout";
 import PageHeader from "@components/PageHeader";
 import StaggerSection from "@components/StaggerSection";
+import MountWhenVisible from "@components/MountWhenVisible";
 import Skeleton from "@components/Skeleton";
 import StatCard from "@components/StatCard";
 import { DashboardStatsSkeleton } from "@components/Skeleton";
-import { useStatsBatch, useFilteredDeepDive } from "@queries/useStats";
+import { useStats, useFilteredDeepDive } from "@queries/useStats";
 import { PREP_CATEGORIES, CATEGORY_LABEL, SOURCE_LABEL } from "@api/types";
 import type { PrepCategory } from "@api/types";
 import { CheckCircle, ListTodo, BarChart3, Loader2, Percent } from "lucide-react";
@@ -16,9 +17,12 @@ import Heatmap, { buildHeatmapWeeks, buildHeatmapSummary, HeatmapSummaryLine } f
 import Streaks from "@components/stats/Streaks";
 
 // Lazy-load chart-heavy components (recharts is 386KB)
-const ActivityCharts = lazy(() => import("@components/stats/ActivityCharts"));
-const BreakdownCharts = lazy(() => import("@components/stats/BreakdownCharts"));
-const DetailCharts = lazy(() => import("@components/stats/BreakdownCharts").then((m) => ({ default: m.DetailCharts })));
+// Chart sections mount only when scrolled near, so their chunks are preloaded on idle.
+const loadActivityCharts = () => import("@components/stats/ActivityCharts");
+const loadBreakdownCharts = () => import("@components/stats/BreakdownCharts");
+const ActivityCharts = lazy(loadActivityCharts);
+const BreakdownCharts = lazy(loadBreakdownCharts);
+const DetailCharts = lazy(() => loadBreakdownCharts().then((m) => ({ default: m.DetailCharts })));
 const InsightsSection = lazy(() => import("@components/stats/Insights"));
 
 const ChartSkeleton = () => (
@@ -38,8 +42,21 @@ const ChartSkeleton = () => (
 
 const StatsPage = () => {
   usePageTitle("Stats & Insights");
+
+  useEffect(() => {
+    const preload = () => {
+      void loadActivityCharts();
+      void loadBreakdownCharts();
+    };
+    if ("requestIdleCallback" in window) {
+      const handle = requestIdleCallback(preload, { timeout: 3000 });
+      return () => cancelIdleCallback(handle);
+    }
+    const timer = setTimeout(preload, 1500);
+    return () => clearTimeout(timer);
+  }, []);
   const [activityCategory, setActivityCategory] = useState<PrepCategory | undefined>();
-  const { data: batch, isLoading } = useStatsBatch();
+  const { data: batch, isLoading } = useStats();
   const { data: filtered } = useFilteredDeepDive(activityCategory);
 
   const overview = batch?.overview;
@@ -247,15 +264,18 @@ const StatsPage = () => {
             <SectionHeader title="Progress" />
           </StaggerSection>
           <StaggerSection index={6}>
+          <MountWhenVisible fallback={<ChartSkeleton />}>
           <Suspense fallback={<ChartSkeleton />}>
             <ActivityCharts dailyData={dailyData} weeklyData={weeklyChartData} cumulativeData={cumulativeChartData} />
           </Suspense>
+          </MountWhenVisible>
           </StaggerSection>
 
           <StaggerSection index={7}>
             <SectionHeader title="Breakdowns" />
           </StaggerSection>
           <StaggerSection index={8}>
+          <MountWhenVisible fallback={<ChartSkeleton />}>
           <Suspense fallback={<ChartSkeleton />}>
             <BreakdownCharts
               categoryData={categoryData}
@@ -266,6 +286,7 @@ const StatsPage = () => {
               companyData={companyData}
             />
           </Suspense>
+          </MountWhenVisible>
           </StaggerSection>
 
           <StaggerSection index={9}>
@@ -301,6 +322,7 @@ const StatsPage = () => {
           </div>
           </StaggerSection>
           <StaggerSection index={11}>
+          <MountWhenVisible fallback={<ChartSkeleton />}>
           <Suspense fallback={<ChartSkeleton />}>
             <DetailCharts
               dailyByCategoryData={dailyByCategory}
@@ -308,6 +330,7 @@ const StatsPage = () => {
               weeklyProgressData={weeklyProgress}
             />
           </Suspense>
+          </MountWhenVisible>
           </StaggerSection>
 
           <StaggerSection index={12}>

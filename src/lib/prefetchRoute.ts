@@ -7,6 +7,7 @@ const routeImports: Record<string, () => Promise<unknown>> = {
   "/settings": () => import("@pages/SettingsPage"),
   "/interviews": () => import("@pages/InterviewsPage"),
   "/revision": () => import("@pages/RevisionPage"),
+  "/stats": () => import("@pages/StatsPage"),
 };
 
 const prefetched = new Set<string>();

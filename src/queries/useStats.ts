@@ -31,14 +31,19 @@ const seedStatsCaches = (queryClient: ReturnType<typeof useQueryClient>, data: B
   }
 };
 
-/** Lightweight batch for Dashboard — one request for overview, progress, streaks, insights. */
-export const useDashboardStats = () => {
+/**
+ * One request for every stats key, shared by every page. The dashboard, both
+ * sidebars and the Stats page read the same cached result, so moving between
+ * them doesn't refetch, and the server keeps a single cache entry per user
+ * instead of one per key combination.
+ */
+export const useStats = () => {
   const queryClient = useQueryClient();
 
   return useQuery({
-    queryKey: [...queryKeys.stats.all, "dashboard"] as const,
+    queryKey: [...queryKeys.stats.all, "batch"] as const,
     queryFn: async () => {
-      const data = await statsApi.getBatch(["overview", "progress", "streaks", "insights"]);
+      const data = await statsApi.getBatch();
       seedStatsCaches(queryClient, data);
       return data;
     },
@@ -53,50 +58,3 @@ export const useFilteredDeepDive = (category?: string) =>
     enabled: !!category,
     placeholderData: keepPreviousData,
   });
-
-export const useStatsBatch = () => {
-  const queryClient = useQueryClient();
-
-  return useQuery({
-    queryKey: [...queryKeys.stats.all, "batch"] as const,
-    queryFn: async () => {
-      const data = await statsApi.getBatch();
-      seedStatsCaches(queryClient, data);
-      return data;
-    },
-  });
-};
-
-/** One request for Questions page sidebar stats. */
-export const useQuestionsSidebarStats = () => {
-  const queryClient = useQueryClient();
-
-  return useQuery({
-    queryKey: [...queryKeys.stats.all, "sidebar"] as const,
-    queryFn: async () => {
-      const data = await statsApi.getBatch([
-        "overview",
-        "streaks",
-        "categories",
-        "difficulties",
-        "sources",
-      ]);
-      seedStatsCaches(queryClient, data);
-      return data;
-    },
-  });
-};
-
-/** One request for Backlog page sidebar stats. */
-export const useBacklogSidebarStats = () => {
-  const queryClient = useQueryClient();
-
-  return useQuery({
-    queryKey: [...queryKeys.stats.all, "backlog-sidebar"] as const,
-    queryFn: async () => {
-      const data = await statsApi.getBatch(["categories", "difficulties", "sources"]);
-      seedStatsCaches(queryClient, data);
-      return data;
-    },
-  });
-};

@@ -10,6 +10,8 @@ import FormSectionHeader from "@components/FormSectionHeader";
 import SolutionFields from "@components/SolutionFields";
 const MarkdownContent = lazy(() => import("@components/MarkdownContent"));
 import { toast } from "@components/ui/sonner";
+import { queryKeys } from "@lib/queryKeys";
+import { cachedCategory, prefetchDetailChunks } from "@lib/prefetchDetailChunks";
 import type { QuestionSource, Solution } from "@api/questions";
 import type { PrepCategory, Difficulty } from "@api/types";
 import { PREP_CATEGORIES, DIFFICULTIES, QUESTION_SOURCES } from "@api/types";
@@ -56,6 +58,14 @@ const QuestionDetailPage = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { data: question, isLoading } = useQuestionDetail(id);
+
+  // When the question came from a cached list, start loading its solution
+  // renderer now, alongside the detail fetch, rather than after it.
+  useEffect(() => {
+    if (!id || queryClient.getQueryData(queryKeys.questions.detail(id))) return;
+    const category = cachedCategory(queryClient, id);
+    if (category !== undefined) prefetchDetailChunks(category);
+  }, [id, queryClient]);
   const updateMutation = useUpdateQuestion();
   const starMutation = useStarQuestion();
   const mutating = updateMutation.isPending;

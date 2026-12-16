@@ -1,4 +1,4 @@
-import { useBacklogSidebarStats } from "@queries/useStats";
+import { useStats } from "@queries/useStats";
 import { StatsSidebarSkeleton } from "@components/Skeleton";
 import { CATEGORY_DOT_COLORS } from "@lib/styles";
 import { CATEGORY_LABEL, SOURCE_LABEL } from "@api/types";
@@ -20,7 +20,7 @@ const DifficultyBar = ({ label, count, total, color }: { label: string; count: n
 };
 
 const BacklogStatsSidebar = () => {
-  const { data: batch, isLoading } = useBacklogSidebarStats();
+  const { data: batch, isLoading } = useStats();
   const categories = batch?.categories;
   const difficulties = batch?.difficulties;
   const sources = batch?.sources;

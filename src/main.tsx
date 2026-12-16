@@ -13,7 +13,13 @@ useAuthStore.getState().hydrate();
 
 createRoot(document.getElementById("root")!).render(<App />);
 
-// Load analytics after render (non-blocking, production only)
+// Analytics (production only) starts once the page has loaded and the browser is
+// idle, so session recording doesn't compete with the first render.
 if (import.meta.env.PROD) {
-  import("@microsoft/clarity").then((Clarity) => Clarity.default.init("voau1fwlw1"));
+  const startClarity = () =>
+    import("@microsoft/clarity").then((Clarity) => Clarity.default.init("voau1fwlw1"));
+  const whenIdle = () =>
+    "requestIdleCallback" in window ? requestIdleCallback(startClarity, { timeout: 5000 }) : setTimeout(startClarity, 2000);
+  if (document.readyState === "complete") whenIdle();
+  else window.addEventListener("load", whenIdle, { once: true });
 }

@@ -7,7 +7,7 @@ import StaggerSection from "@components/StaggerSection";
 import PrimaryButton from "@components/PrimaryButton";
 import { DashboardStatsSkeleton, DashboardActivitySkeleton } from "@components/Skeleton";
 import QuickAction from "@components/QuickAction";
-import { useDashboardStats } from "@queries/useStats";
+import { useStats } from "@queries/useStats";
 import { useRecentQuestions } from "@queries/useQuestions";
 import {
   BookOpen,
@@ -37,7 +37,7 @@ const sumDays = (days: { solved: number }[] | undefined) =>
 
 const Dashboard = () => {
   usePageTitle("Dashboard");
-  const { data: batch, isLoading: statsLoading } = useDashboardStats();
+  const { data: batch, isLoading: statsLoading } = useStats();
   const overview = batch?.overview;
   const progress = batch?.progress;
   const insights = batch?.insights;

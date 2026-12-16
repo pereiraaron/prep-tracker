@@ -1,6 +1,11 @@
 import { Fragment } from "react";
 import useIsMobile from "@hooks/useIsMobile";
 
+// Shared formatters: toLocaleDateString builds a new one on every call, and the
+// heatmap formats ~400 dates per render.
+const MONTH_FORMAT = new Intl.DateTimeFormat("en-US", { month: "short" });
+const DAY_FORMAT = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+
 const MOBILE_WEEKS = 16;
 
 const HEATMAP_LIGHT = ["hsl(220, 15%, 92%)", "hsl(155, 45%, 78%)", "hsl(155, 52%, 60%)", "hsl(155, 58%, 44%)", "hsl(155, 62%, 32%)"];
@@ -123,7 +128,7 @@ const formatDateLocal = (date: Date) => {
 };
 
 const monthShort = (dateStr: string) =>
-  new Date(dateStr + "T00:00:00").toLocaleDateString("en-US", { month: "short" });
+  MONTH_FORMAT.format(new Date(dateStr + "T00:00:00"));
 
 export const buildHeatmapSummary = (weeks: HeatmapDay[][]): HeatmapSummary => {
   let totalQuestions = 0;
@@ -221,7 +226,7 @@ const HeatmapTooltip = ({
 }) => {
   if (!date) return null;
   const d = new Date(date + "T00:00:00");
-  const label = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const label = DAY_FORMAT.format(d);
   return (
     <div className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-10 invisible -translate-x-1/2 scale-95 whitespace-nowrap rounded-md border border-border bg-popover px-2.5 py-1.5 text-[10px] font-medium text-popover-foreground opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:scale-100 group-hover:opacity-100">
       <div>{count === 0 ? `No completions on ${label}` : `${count} solved · ${label}`}</div>
