@@ -37,6 +37,12 @@ const unwrapEnvelope = <T>(raw: any): T => {
   return raw as T;
 };
 
+/** Parse a JSON body; an empty one (e.g. 204 No Content) parses as undefined. */
+const readJson = async (res: Response): Promise<any> => {
+  const text = await res.text();
+  return text ? JSON.parse(text) : undefined;
+};
+
 /** For auth endpoints (login, register, passkey login) — no auto-logout on 401. */
 export const handleAuthResponse = async <T>(res: Response): Promise<T> => {
   const data = await res.json();
@@ -77,10 +83,7 @@ export const handleResponse = async <T>(res: Response, retryRequest?: () => Prom
     const refreshed = await tryRefresh();
     if (refreshed) {
       const retryRes = await retryRequest();
-      if (retryRes.ok) {
-        const data = await retryRes.json();
-        return unwrapEnvelope<T>(data);
-      }
+      if (retryRes.ok) return unwrapEnvelope<T>(await readJson(retryRes));
     }
     useAuthStore.getState().logout();
     window.location.href = "/auth";
@@ -91,8 +94,8 @@ export const handleResponse = async <T>(res: Response, retryRequest?: () => Prom
     window.location.href = "/auth";
     throw new Error("Session expired");
   }
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error?.message || data.message || "Something went wrong");
+  const data = await readJson(res);
+  if (!res.ok) throw new Error(data?.error?.message || data?.message || "Something went wrong");
   return unwrapEnvelope<T>(data);
 };
 

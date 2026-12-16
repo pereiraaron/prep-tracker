@@ -97,19 +97,9 @@ export const passkeyApi = {
       body: JSON.stringify({ name }),
     }),
 
-  deleteCredential: async (id: string) => {
-    const res = await fetch(`${BASE}/credentials/${id}`, {
-      method: "DELETE",
-      headers: bearerHeaders(),
-    });
-    if (res.status === 204) return;
-    return handleResponse<void>(res, () =>
-      fetch(`${BASE}/credentials/${id}`, {
-        method: "DELETE",
-        headers: bearerHeaders(),
-      })
-    );
-  },
+  // 204 No Content on success; passkeyFetch handles the empty body and token refresh.
+  deleteCredential: async (id: string) =>
+    passkeyFetch<void>(`${BASE}/credentials/${encodeURIComponent(id)}`, { method: "DELETE" }),
 
   optOut: async () =>
     passkeyFetch<{ message: string }>(`${BASE}/opt-out`, {
