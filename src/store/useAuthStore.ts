@@ -17,8 +17,14 @@ interface User {
   role: string;
 }
 
+/** Sample user for demo mode (explore the app on mock data without an account). */
+const DEMO_USER: User = { id: "demo-user", email: "", username: "Demo user", role: "user" };
+const DEMO_FLAG = "demo";
+const DEMO_DB_KEY = "demo-db";
+
 interface AuthState {
   user: User | null;
+  isDemo: boolean;
   token: string | null;
   refreshToken: string | null;
   isAuthenticated: boolean;
@@ -30,6 +36,7 @@ interface AuthState {
   passkeyConditionalLogin: (signal: AbortSignal, rememberMe?: boolean) => Promise<void>;
   signup: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
   socialLogin: (provider: string, code: string, redirectUri: string, rememberMe?: boolean) => Promise<void>;
+  startDemo: () => void;
   logout: () => void;
   clearError: () => void;
   hydrate: () => void;
@@ -49,10 +56,21 @@ const persistTokens = (accessToken: string, refreshToken: string, userData: User
   localStorage.setItem("remember", String(rememberMe));
 };
 
+/** Clear a real session's tokens (e.g. before entering demo mode). */
+const clearSession = () => {
+  for (const storage of [localStorage, sessionStorage]) {
+    storage.removeItem("token");
+    storage.removeItem("refreshToken");
+    storage.removeItem("user");
+  }
+  localStorage.removeItem("remember");
+};
+
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   token: null,
   refreshToken: null,
+  isDemo: false,
   isAuthenticated: false,
   isHydrated: false,
   isLoading: false,
@@ -199,18 +217,29 @@ export const useAuthStore = create<AuthState>((set) => ({
     }
   },
 
+  startDemo: () => {
+    clearSession();
+    localStorage.setItem(DEMO_FLAG, "true");
+    set({
+      user: DEMO_USER,
+      token: "demo",
+      refreshToken: null,
+      isDemo: true,
+      isAuthenticated: true,
+      isLoading: false,
+      error: null,
+    });
+  },
+
   logout: () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("refreshToken");
-    localStorage.removeItem("user");
-    localStorage.removeItem("remember");
-    sessionStorage.removeItem("token");
-    sessionStorage.removeItem("refreshToken");
-    sessionStorage.removeItem("user");
+    localStorage.removeItem(DEMO_FLAG);
+    localStorage.removeItem(DEMO_DB_KEY);
+    clearSession();
     set({
       user: null,
       token: null,
       refreshToken: null,
+      isDemo: false,
       isAuthenticated: false,
       error: null,
     });
@@ -226,6 +255,10 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   hydrate: () => {
+    if (localStorage.getItem(DEMO_FLAG) === "true") {
+      set({ user: DEMO_USER, token: "demo", isDemo: true, isAuthenticated: true, isHydrated: true });
+      return;
+    }
     const storage = getStorage();
     const token = storage.getItem("token");
     const refreshToken = storage.getItem("refreshToken");
@@ -245,13 +278,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         // corrupted data, fall through to clear
       }
     }
-    localStorage.removeItem("token");
-    localStorage.removeItem("refreshToken");
-    localStorage.removeItem("user");
-    localStorage.removeItem("remember");
-    sessionStorage.removeItem("token");
-    sessionStorage.removeItem("refreshToken");
-    sessionStorage.removeItem("user");
+    clearSession();
     set({ isHydrated: true });
   },
 }));

@@ -19,6 +19,8 @@ import useKeyboardShortcuts from "@hooks/useKeyboardShortcuts";
 import prefetchRoute from "@lib/prefetchRoute";
 import { Button } from "@components/ui/button";
 import BrandLogo from "@components/BrandLogo";
+import DemoBanner from "@components/demo/DemoBanner";
+import { exitDemo } from "@lib/demo";
 import { cn } from "@lib/utils";
 
 const navItems = [
@@ -38,7 +40,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
   useKeyboardShortcuts();
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, logout } = useAuth();
+  const { user, isDemo, logout } = useAuth();
   const [moreOpen, setMoreOpen] = useState(false);
 
   const [isDark, setIsDark] = useState(() => {
@@ -62,6 +64,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
   };
 
   const handleLogout = () => {
+    if (isDemo) return exitDemo();
     logout();
     navigate("/auth/login");
   };
@@ -143,8 +146,8 @@ const Layout = ({ children }: { children: ReactNode }) => {
             <button
               onClick={handleLogout}
               className="rounded-lg p-1.5 text-muted-foreground/55 hover:bg-destructive/10 hover:text-destructive transition-colors"
-              aria-label="Log out"
-              title="Log out"
+              aria-label={isDemo ? "Exit demo" : "Log out"}
+              title={isDemo ? "Exit demo" : "Log out"}
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -245,6 +248,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
 
       <main id="main-content" className="relative z-10 flex-1 md:ml-60 min-w-0">
         <div className="w-full px-4 py-6 pb-28 md:px-16 md:py-9 md:pb-10 animate-fade-in">
+          {isDemo && <DemoBanner />}
           {children}
         </div>
       </main>

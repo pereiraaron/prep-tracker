@@ -2,13 +2,14 @@ import usePageTitle from "@hooks/usePageTitle";
 import Layout from "@components/Layout";
 import PageHeader from "@components/PageHeader";
 import PasskeySection from "@components/settings/PasskeySection";
-import { User, Moon, Sun, Settings as SettingsIcon, Palette } from "lucide-react";
+import { User, Moon, Sun, Settings as SettingsIcon, Palette, Fingerprint } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useAuthStore } from "@store/useAuthStore";
 
 const SettingsPage = () => {
   usePageTitle("Settings");
   const user = useAuthStore((s) => s.user);
+  const isDemo = useAuthStore((s) => s.isDemo);
   const [isDark, setIsDark] = useState(() => {
     const stored = localStorage.getItem("theme");
     if (stored) return stored === "dark";
@@ -82,8 +83,20 @@ const SettingsPage = () => {
           </div>
         </div>
 
-        {/* Security – Passkeys */}
-        <PasskeySection />
+        {/* Security – Passkeys (need a real account, so not in the demo) */}
+        {isDemo ? (
+          <div className="glass-card rounded-2xl p-5">
+            <div className="flex items-center gap-2 mb-2">
+              <Fingerprint className="h-4 w-4 text-muted-foreground" />
+              <h2 className="font-display text-sm font-semibold">Passkeys</h2>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Create an account to sign in with a passkey instead of a password.
+            </p>
+          </div>
+        ) : (
+          <PasskeySection />
+        )}
       </div>
     </Layout>
   );

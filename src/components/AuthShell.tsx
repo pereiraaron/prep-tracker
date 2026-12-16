@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import BrandLogo from "@components/BrandLogo";
+import TryDemoCard from "@components/demo/TryDemoCard";
 
 interface AuthShellProps {
   title: string;
@@ -30,6 +31,7 @@ const AuthShell = ({ title, subtitle, children, footer }: AuthShellProps) => (
       </div>
 
       {children}
+      <TryDemoCard />
       {footer}
     </div>
   </div>

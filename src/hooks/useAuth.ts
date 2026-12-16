@@ -6,6 +6,7 @@ const useAuth = () =>
     useShallow((s) => ({
       user: s.user,
       isAuthenticated: s.isAuthenticated,
+      isDemo: s.isDemo,
       isHydrated: s.isHydrated,
       isLoading: s.isLoading,
       error: s.error,
@@ -14,6 +15,7 @@ const useAuth = () =>
       socialLogin: s.socialLogin,
       passkeyLogin: s.passkeyLogin,
       passkeyConditionalLogin: s.passkeyConditionalLogin,
+      startDemo: s.startDemo,
       logout: s.logout,
       clearError: s.clearError,
       hydrate: s.hydrate,

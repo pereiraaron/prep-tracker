@@ -101,6 +101,11 @@ export const handleResponse = async <T>(res: Response, retryRequest?: () => Prom
  * Automatically attaches auth headers and retries on 401 after token refresh.
  */
 export const apiFetch = async <T>(url: string, init?: RequestInit): Promise<T> => {
+  // Demo mode answers from an in-browser mock backend (loaded only when used).
+  if (useAuthStore.getState().isDemo) {
+    const { demoFetch } = await import("./demo/server");
+    return demoFetch<T>(url, init);
+  }
   const res = await fetch(url, { ...init, headers: apiHeaders() });
   return handleResponse<T>(res, () => fetch(url, { ...init, headers: apiHeaders() }));
 };
