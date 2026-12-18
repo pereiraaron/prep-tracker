@@ -34,7 +34,7 @@ const SearchAndFilters = ({
       <div className="flex gap-2">
         <div className="relative flex-1">
           <label htmlFor="search-questions" className="sr-only">Search questions</label>
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
             id="search-questions"
             name="question-search"
@@ -46,13 +46,13 @@ const SearchAndFilters = ({
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck={false}
-            className="glass-card h-10 w-full rounded-2xl pl-10 pr-9 text-sm outline-none transition-all placeholder:text-muted-foreground/40 focus:ring-2 focus:ring-primary/15 focus:border-primary/25"
+            className="glass-card h-10 w-full rounded-2xl pl-10 pr-9 text-sm outline-none transition-all placeholder:text-muted-foreground/70 focus:ring-2 focus:ring-primary/15 focus:border-primary/25"
           />
           {search && (
             <button
               type="button"
               onClick={() => onSearchChange("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-muted-foreground/40 hover:text-muted-foreground transition-colors"
+              className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-md p-0.5 text-muted-foreground/70 hover:text-foreground transition-colors"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -69,7 +69,7 @@ const SearchAndFilters = ({
           <SlidersHorizontal className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Filters</span>
           {activeFilterCount > 0 && (
-            <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground leading-none">
+            <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-primary text-[0.625rem] font-bold text-primary-foreground leading-none">
               {activeFilterCount}
             </span>
           )}
@@ -80,7 +80,7 @@ const SearchAndFilters = ({
       {showFilters && (
         <div className="glass-card animate-slide-up rounded-2xl p-3.5 space-y-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="w-16 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Category</span>
+            <span className="w-16 shrink-0 text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground">Category</span>
             {PREP_CATEGORIES.map((cat) => (
               <button
                 key={cat.value}
@@ -93,7 +93,7 @@ const SearchAndFilters = ({
           </div>
           <div className="h-px bg-border" />
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="w-16 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Difficulty</span>
+            <span className="w-16 shrink-0 text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground">Difficulty</span>
             {DIFFICULTIES.map((d) => (
               <button
                 key={d.value}
@@ -121,11 +121,11 @@ const SearchAndFilters = ({
       {/* Active filter pills (when panel collapsed) */}
       {!showFilters && hasFilters && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] text-muted-foreground mr-0.5">Filtered by:</span>
+          <span className="text-[0.6875rem] text-muted-foreground mr-0.5">Filtered by:</span>
           {categoryFilter && (
             <button
               onClick={() => onCategoryChange("")}
-              className="flex items-center gap-1 rounded-full border border-primary/20 bg-primary/5 px-2.5 py-0.5 text-[11px] font-medium text-primary transition-colors hover:bg-primary/10"
+              className="flex items-center gap-1 rounded-full border border-primary/20 bg-primary/5 px-2.5 py-0.5 text-[0.6875rem] font-medium text-primary transition-colors hover:bg-primary/10"
             >
               {PREP_CATEGORIES.find((c) => c.value === categoryFilter)?.label}
               <X className="h-3 w-3" />
@@ -134,7 +134,7 @@ const SearchAndFilters = ({
           {difficultyFilter && (
             <button
               onClick={() => onDifficultyChange("")}
-              className="flex items-center gap-1 rounded-full border border-primary/20 bg-primary/5 px-2.5 py-0.5 text-[11px] font-medium text-primary transition-colors hover:bg-primary/10"
+              className="flex items-center gap-1 rounded-full border border-primary/20 bg-primary/5 px-2.5 py-0.5 text-[0.6875rem] font-medium text-primary transition-colors hover:bg-primary/10"
             >
               {difficultyFilter.charAt(0).toUpperCase() + difficultyFilter.slice(1)}
               <X className="h-3 w-3" />

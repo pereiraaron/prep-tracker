@@ -69,7 +69,7 @@ const RescheduleDialog = ({ interview, onClose }: RescheduleDialogProps) => {
               onChange={(e) => setLocation(e.target.value)}
             />
           </div>
-          <p className="text-[11px] text-muted-foreground/70">
+          <p className="text-[0.6875rem] text-muted-foreground/70">
             The current slot is marked rescheduled and a new one is created with the same round and notes.
           </p>
 

@@ -1,6 +1,6 @@
 import usePageTitle from "@hooks/usePageTitle";
 import useIsMobile from "@hooks/useIsMobile";
-import useIsLg from "@hooks/useIsLg";
+import useIsXl from "@hooks/useIsXl";
 import useDebouncedValue from "@hooks/useDebouncedValue";
 import useBacklogFilter from "@hooks/useBacklogFilter";
 import { useEffect, useMemo, useState } from "react";
@@ -40,7 +40,7 @@ const ITEMS_PER_PAGE = 15;
 const BacklogPage = () => {
   usePageTitle("Backlog");
   const isMobile = useIsMobile();
-  const isLg = useIsLg();
+  const isXl = useIsXl();
   const queryClient = useQueryClient();
   const {
     search, setSearch,
@@ -239,11 +239,12 @@ const BacklogPage = () => {
                     sort={sort}
                     onSort={handleSort}
                     dateField="createdAt"
+                    actionsClassName="w-24"
                   />
                 )}
 
                 {isMobile && (
-                  <div className="px-3 py-2 text-[11px] font-medium text-muted-foreground/60 border-b border-border">
+                  <div className="px-3 py-2 text-[0.6875rem] font-medium text-muted-foreground border-b border-border">
                     {total} item{total === 1 ? "" : "s"}
                   </div>
                 )}
@@ -295,7 +296,7 @@ const BacklogPage = () => {
           )}
         </div>
 
-        {isLg && (
+        {isXl && (
           <aside className="w-72 xl:w-80 shrink-0 sticky top-8">
             <BacklogStatsSidebar />
           </aside>

@@ -87,7 +87,7 @@ const SolutionFields = ({
                 onChange={(v) => updateAt(index, v)}
                 editable={!disabled}
                 readOnly={disabled}
-                maxHeight="500px"
+                maxHeight="31.25rem"
                 placeholder="Write your solution..."
               />
             </Suspense>

@@ -22,7 +22,7 @@ const QuickAction = ({ to, icon: Icon, label, description }: QuickActionProps) =
     </div>
     <div className="min-w-0 flex-1">
       <p className="text-sm font-medium group-hover:text-primary transition-colors">{label}</p>
-      <p className="text-[11px] text-muted-foreground/70">{description}</p>
+      <p className="text-[0.6875rem] text-muted-foreground/70">{description}</p>
     </div>
     <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/0 transition-all group-hover:text-muted-foreground/50 group-hover:translate-x-0.5" />
   </Link>

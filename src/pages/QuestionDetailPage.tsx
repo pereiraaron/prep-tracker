@@ -4,7 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import Layout from "@components/Layout";
 import { useQuestionDetail, useUpdateQuestion, useStarQuestion, useSuggestions } from "@queries/useQuestions";
-import { DifficultyBadge, CategoryBadge } from "@components/Badge";
+import { DifficultyBadge, CategoryBadge, SourcePill, TopicPill } from "@components/Badge";
 import ChipSelect from "@components/ChipSelect";
 import FormSectionHeader from "@components/FormSectionHeader";
 import SolutionFields from "@components/SolutionFields";
@@ -15,7 +15,7 @@ import { cachedCategory, prefetchDetailChunks } from "@lib/prefetchDetailChunks"
 import type { QuestionSource, Solution } from "@api/questions";
 import type { PrepCategory, Difficulty } from "@api/types";
 import { PREP_CATEGORIES, DIFFICULTIES, QUESTION_SOURCES } from "@api/types";
-import { capitalize, DIFFICULTY_COLORS, CHIP_BASE, CHIP_ACTIVE, CHIP_INACTIVE, FORM_INPUT, sortAlpha } from "@lib/styles";
+import { DIFFICULTY_COLORS, CHIP_BASE, CHIP_ACTIVE, CHIP_INACTIVE, FORM_INPUT, sortAlpha } from "@lib/styles";
 import { Button } from "@components/ui/button";
 import {
   allowsMultipleSolutions,
@@ -277,14 +277,14 @@ const QuestionDetailPage = () => {
                   {diff && <DifficultyBadge value={diff} />}
                   {cat && <CategoryBadge value={cat} />}
                   {question.status === "solved" && (
-                    <span className="rounded-md bg-stat-green/10 border border-stat-green/20 px-1.5 py-0.5 text-[10px] font-semibold text-stat-green">
+                    <span className="rounded-md bg-stat-green/10 border border-stat-green/20 px-1.5 py-0.5 text-[0.6875rem] font-semibold text-stat-green">
                       Solved
                     </span>
                   )}
                 </div>
               )}
               {/* Dates */}
-              <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-3 text-[0.6875rem] text-muted-foreground">
                 {question.solvedAt && (
                   <span className="flex items-center gap-1">
                     <Calendar className="h-3 w-3" />
@@ -342,12 +342,7 @@ const QuestionDetailPage = () => {
                     <>
                       <FileText className="h-3 w-3 text-muted-foreground shrink-0" />
                       {sortAlpha(question.topics).map((t) => (
-                        <span
-                          key={t}
-                          className="rounded-md bg-secondary border border-border px-2 py-0.5 text-[11px] font-medium text-foreground"
-                        >
-                          {capitalize(t)}
-                        </span>
+                        <TopicPill key={t} value={t} />
                       ))}
                     </>
                   )}
@@ -355,9 +350,7 @@ const QuestionDetailPage = () => {
                   {question.source && (
                     <>
                       <Globe className="h-3 w-3 text-muted-foreground shrink-0" />
-                      <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-mono font-medium text-muted-foreground">
-                        {question.source}
-                      </span>
+                      <SourcePill value={question.source} />
                     </>
                   )}
                 </div>
@@ -371,7 +364,7 @@ const QuestionDetailPage = () => {
                       {question.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-md bg-primary/5 border border-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary/80"
+                          className="rounded-md bg-primary/5 border border-primary/10 px-2 py-0.5 text-[0.6875rem] font-medium text-primary/80"
                         >
                           {tag}
                         </span>
@@ -385,7 +378,7 @@ const QuestionDetailPage = () => {
                       {question.companyTags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-md bg-stat-blue/5 border border-stat-blue/10 px-2 py-0.5 text-[11px] font-medium text-stat-blue/80"
+                          className="rounded-md bg-stat-blue/5 border border-stat-blue/10 px-2 py-0.5 text-[0.6875rem] font-medium text-stat-blue/80"
                         >
                           {tag}
                         </span>
@@ -476,7 +469,7 @@ const QuestionDetailPage = () => {
                       </button>
                     </div>
                     <Suspense fallback={<div className="bg-[hsl(var(--code-bg))] rounded-b-xl px-4 py-8 text-center"><p className="text-sm text-muted-foreground">Loading editor...</p></div>}>
-                      <CodeEditor value={sol.content} readOnly maxHeight="600px" />
+                      <CodeEditor value={sol.content} readOnly maxHeight="37.5rem" />
                     </Suspense>
                   </div>
                 ))}
@@ -519,7 +512,7 @@ const QuestionDetailPage = () => {
                           </button>
                         </div>
                       )}
-                      <Suspense fallback={<p className="text-sm text-muted-foreground/50 animate-pulse">Rendering...</p>}>
+                      <Suspense fallback={<p className="text-sm text-muted-foreground animate-pulse">Rendering...</p>}>
                         <MarkdownContent content={sol.content} />
                       </Suspense>
                     </div>
@@ -629,7 +622,7 @@ const QuestionDetailPage = () => {
                         <option key={s.value} value={s.value}>{s.label}</option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   </div>
                 </div>
                 <div>

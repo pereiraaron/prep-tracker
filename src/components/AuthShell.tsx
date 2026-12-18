@@ -20,7 +20,7 @@ const AuthShell = ({ title, subtitle, children, footer }: AuthShellProps) => (
       <div className="text-center space-y-3">
         <BrandLogo size="lg" showWordmark={false} to={null} className="justify-center mb-1" />
         <div>
-          <p className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/60 mb-2">
+          <p className="font-display text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-2">
             PrepTracker
           </p>
           <h1 className="text-2xl md:text-3xl font-display font-bold tracking-tight text-foreground">

@@ -46,7 +46,7 @@ export const getGridColor = () =>
   document.documentElement.classList.contains("dark") ? GRID_COLOR_DARK : GRID_COLOR_LIGHT;
 
 export const getTextColor = () =>
-  document.documentElement.classList.contains("dark") ? "hsl(220, 12%, 52%)" : "hsl(220, 10%, 48%)";
+  document.documentElement.classList.contains("dark") ? "hsl(220, 12%, 64%)" : "hsl(220, 11%, 40%)";
 
 export const categoryShort = (category: string) => {
   const label = CATEGORY_LABEL[category as keyof typeof CATEGORY_LABEL] || category;
@@ -73,4 +73,13 @@ export const MILESTONE_ICONS: Record<string, string> = {
   "Well Rounded": "🌍",
   "Streak: 7 Days": "🔥",
   "Streak: 30 Days": "⚡",
+};
+
+/**
+ * Scale a pixel size by the root font size, so chart text and geometry grow
+ * with the rest of the UI on large screens (the root font is fluid above 2048px).
+ */
+export const scalePx = (px: number) => {
+  const root = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  return Math.round(px * (root > 0 ? root / 16 : 1));
 };

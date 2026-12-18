@@ -17,7 +17,6 @@ import {
 import useAuth from "@hooks/useAuth";
 import useKeyboardShortcuts from "@hooks/useKeyboardShortcuts";
 import prefetchRoute from "@lib/prefetchRoute";
-import { Button } from "@components/ui/button";
 import BrandLogo from "@components/BrandLogo";
 import DemoBanner from "@components/demo/DemoBanner";
 import { exitDemo } from "@lib/demo";
@@ -140,12 +139,20 @@ const Layout = ({ children }: { children: ReactNode }) => {
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold tracking-tight truncate">{displayName}</p>
               {displayEmail && (
-                <p className="text-[11px] text-muted-foreground/75 truncate">{displayEmail}</p>
+                <p className="text-xs text-muted-foreground truncate">{displayEmail}</p>
               )}
             </div>
             <button
+              onClick={toggleTheme}
+              className="rounded-lg p-1.5 text-muted-foreground hover:bg-black/[0.04] hover:text-foreground dark:hover:bg-white/5 transition-colors"
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              title={isDark ? "Light theme" : "Dark theme"}
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <button
               onClick={handleLogout}
-              className="rounded-lg p-1.5 text-muted-foreground/55 hover:bg-destructive/10 hover:text-destructive transition-colors"
+              className="rounded-lg p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
               aria-label={isDemo ? "Exit demo" : "Log out"}
               title={isDemo ? "Exit demo" : "Log out"}
             >
@@ -159,7 +166,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         {moreOpen && (
           <div className="border-b border-border/70 px-3 py-2.5">
             <div className="flex items-center justify-between mb-2 px-1">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                 More
               </span>
               <button
@@ -201,7 +208,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
               onClick={() => setMoreOpen(false)}
               className={({ isActive }) =>
                 cn(
-                  "relative flex flex-1 flex-col items-center gap-1 py-3 text-[11px] font-medium transition-all duration-150 active:scale-[0.94]",
+                  "relative flex flex-1 flex-col items-center gap-1 py-3 text-[0.6875rem] font-medium transition-all duration-150 active:scale-[0.94]",
                   isActive ? "text-primary" : "text-muted-foreground",
                 )
               }
@@ -227,7 +234,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
           <button
             onClick={() => setMoreOpen((o) => !o)}
             className={cn(
-              "flex flex-1 flex-col items-center gap-1 py-3 text-[11px] font-medium transition-all duration-150 active:scale-[0.94]",
+              "flex flex-1 flex-col items-center gap-1 py-3 text-[0.6875rem] font-medium transition-all duration-150 active:scale-[0.94]",
               moreOpen || moreActive ? "text-primary" : "text-muted-foreground",
             )}
             aria-expanded={moreOpen}
@@ -247,21 +254,12 @@ const Layout = ({ children }: { children: ReactNode }) => {
       </nav>
 
       <main id="main-content" className="relative z-10 flex-1 md:ml-60 min-w-0">
-        <div className="w-full px-4 py-6 pb-28 md:px-16 md:py-9 md:pb-10 animate-fade-in">
+        <div className="mx-auto w-full max-w-[100rem] px-4 py-6 pb-28 md:px-10 md:py-9 md:pb-10 lg:px-14 animate-fade-in">
           {isDemo && <DemoBanner />}
           {children}
         </div>
       </main>
 
-      <Button
-        variant="outline"
-        size="iconSm"
-        onClick={toggleTheme}
-        className="glass-panel glass-lift hidden md:flex fixed bottom-6 right-6 z-40 rounded-full border-border/50"
-        aria-label="Toggle theme"
-      >
-        {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-      </Button>
     </div>
   );
 };

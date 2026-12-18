@@ -13,7 +13,7 @@ const sizes = {
   sm: {
     mark: "h-9 w-9 rounded-xl",
     icon: "h-4 w-4",
-    word: "text-[15px]",
+    word: "text-[0.9375rem]",
   },
   lg: {
     mark: "h-14 w-14 rounded-2xl",

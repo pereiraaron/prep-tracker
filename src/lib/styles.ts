@@ -55,6 +55,19 @@ export const CATEGORY_DOT_COLORS: Record<string, string> = {
   quiz: "bg-stat-yellow",
 };
 
+/** Platform dots for source pills — mirrors SOURCE_COLORS. */
+export const SOURCE_DOT_COLORS: Record<string, string> = {
+  leetcode: "bg-stat-orange",
+  greatfrontend: "bg-stat-green",
+  minichallenges: "bg-stat-purple",
+  geeksforgeeks: "bg-stat-blue",
+  linkedin: "bg-stat-blue",
+  medium: "bg-muted-foreground",
+  namastedsa: "bg-stat-yellow",
+  fmc: "bg-stat-green",
+  other: "bg-muted-foreground/60",
+};
+
 export const CHIP_BASE = "rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-all active:scale-[0.97]";
 export const CHIP_ACTIVE = "border-primary/40 bg-primary/15 text-primary shadow-sm shadow-primary/5";
 export const CHIP_INACTIVE =

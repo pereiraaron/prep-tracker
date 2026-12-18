@@ -16,7 +16,7 @@ const NotFound = () => {
           404
         </p>
         <div className="-mt-16 md:-mt-20">
-          <p className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/55 mb-2">
+          <p className="font-display text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-2">
             PrepTracker
           </p>
           <p className="font-display text-xl md:text-2xl font-bold tracking-tight">Page not found</p>

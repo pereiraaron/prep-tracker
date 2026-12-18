@@ -73,7 +73,7 @@ const VirtualList = <T,>({
         })}
       </div>
       {isLoadingMore && (
-        <div className="flex justify-center py-3 text-[11px] text-muted-foreground">Loading…</div>
+        <div className="flex justify-center py-3 text-[0.6875rem] text-muted-foreground">Loading…</div>
       )}
     </div>
   );

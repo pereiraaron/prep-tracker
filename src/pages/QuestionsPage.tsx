@@ -1,6 +1,6 @@
 import usePageTitle from "@hooks/usePageTitle";
 import useIsMobile from "@hooks/useIsMobile";
-import useIsLg from "@hooks/useIsLg";
+import useIsXl from "@hooks/useIsXl";
 import useDebouncedValue from "@hooks/useDebouncedValue";
 import useQuestionsFilter from "@hooks/useQuestionsFilter";
 import { useEffect, useMemo } from "react";
@@ -29,7 +29,7 @@ const ITEMS_PER_PAGE = 15;
 const QuestionsPage = () => {
   usePageTitle("Questions");
   const isMobile = useIsMobile();
-  const isLg = useIsLg();
+  const isXl = useIsXl();
   const queryClient = useQueryClient();
   const {
     search, setSearch,
@@ -211,7 +211,7 @@ const QuestionsPage = () => {
                 )}
 
                 {isMobile && (
-                  <div className="px-3 py-2 text-[11px] font-medium text-muted-foreground/60 border-b border-border">
+                  <div className="px-3 py-2 text-[0.6875rem] font-medium text-muted-foreground border-b border-border">
                     {total} question{total === 1 ? "" : "s"}
                   </div>
                 )}
@@ -255,7 +255,7 @@ const QuestionsPage = () => {
           )}
         </div>
 
-        {isLg && (
+        {isXl && (
           <aside className="w-72 xl:w-80 shrink-0 sticky top-8">
             <StatsSidebar />
           </aside>

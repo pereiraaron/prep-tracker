@@ -18,10 +18,10 @@ const Streaks = ({ data }: { data: StreaksData }) => (
       <div key={key} className="glass-card glass-lift rounded-2xl p-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70">{label}</p>
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground/70">{label}</p>
             <p className="mt-1 font-display text-xl md:text-2xl font-bold tabular-nums tracking-tight">
               {data[key]}
-              {suffix && <span className="text-xs font-normal text-muted-foreground/60">{suffix}</span>}
+              {suffix && <span className="text-xs font-normal text-muted-foreground">{suffix}</span>}
             </p>
           </div>
           <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-black/5 dark:ring-white/10 ${color}`}>

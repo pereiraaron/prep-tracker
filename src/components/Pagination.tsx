@@ -37,7 +37,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) 
       </button>
       {getVisiblePages().map((page, i) =>
         page === "..." ? (
-          <span key={`ellipsis-${i}`} className="px-1 text-xs text-muted-foreground/50">...</span>
+          <span key={`ellipsis-${i}`} className="px-1 text-xs text-muted-foreground">...</span>
         ) : (
           <button
             key={page}

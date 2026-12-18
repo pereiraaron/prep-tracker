@@ -32,7 +32,7 @@ const EmptyState = ({
       {description}
     </p>
     {tip && (
-      <p className="glass-inset mt-4 max-w-xs rounded-xl px-3.5 py-2.5 text-[11px] text-muted-foreground leading-relaxed">
+      <p className="glass-inset mt-4 max-w-xs rounded-xl px-3.5 py-2.5 text-[0.6875rem] text-muted-foreground leading-relaxed">
         {tip}
       </p>
     )}

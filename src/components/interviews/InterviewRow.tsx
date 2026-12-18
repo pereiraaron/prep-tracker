@@ -28,15 +28,15 @@ const InterviewRow = ({ interview: i, onComplete, onSetOutcome, onReschedule, on
           <span className="truncate text-xs text-muted-foreground">{i.role}</span>
         </div>
         <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="text-[11px] font-medium tabular-nums text-muted-foreground">Round {i.round}</span>
+          <span className="text-[0.6875rem] font-medium tabular-nums text-muted-foreground">Round {i.round}</span>
           <InterviewTypeBadge value={i.type} />
           <InterviewStateBadge status={i.status} outcome={i.outcome} />
-          <span className="text-[11px] text-muted-foreground/80">{formatWhen(i.scheduledAt)}</span>
+          <span className="text-[0.6875rem] text-muted-foreground/80">{formatWhen(i.scheduledAt)}</span>
           {i.durationMins ? (
-            <span className="text-[11px] text-muted-foreground/60">{i.durationMins} min</span>
+            <span className="text-[0.6875rem] text-muted-foreground">{i.durationMins} min</span>
           ) : null}
           {i.location ? (
-            <span className="inline-flex items-center gap-1 truncate text-[11px] text-muted-foreground/60">
+            <span className="inline-flex items-center gap-1 truncate text-[0.6875rem] text-muted-foreground">
               <MapPin className="h-3 w-3" />
               {i.location}
             </span>

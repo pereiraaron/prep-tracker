@@ -72,7 +72,7 @@ const OutcomeDialog = ({ interview, onClose }: OutcomeDialogProps) => {
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-muted-foreground/70">
+            <p className="text-[0.6875rem] text-muted-foreground/70">
               Offer, rejected, ghosted and withdrawn also close the application.
             </p>
           </div>

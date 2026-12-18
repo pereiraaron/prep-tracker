@@ -165,7 +165,8 @@ const buildMonthLabels = (weeks: HeatmapDay[][]): (string | null)[] => {
     }
   });
 
-  if (!labels[0]) {
+  // Leading partial month: label it only if the next label is far enough away not to collide.
+  if (!labels[0] && !labels[1] && !labels[2]) {
     const first = weeks[0]?.find((d) => d.date)?.date;
     if (first) labels[0] = monthShort(first);
   }
@@ -228,12 +229,12 @@ const HeatmapTooltip = ({
   const d = new Date(date + "T00:00:00");
   const label = DAY_FORMAT.format(d);
   return (
-    <div className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-10 invisible -translate-x-1/2 scale-95 whitespace-nowrap rounded-md border border-border bg-popover px-2.5 py-1.5 text-[10px] font-medium text-popover-foreground opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:scale-100 group-hover:opacity-100">
+    <div className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-10 invisible -translate-x-1/2 scale-95 whitespace-nowrap rounded-md border border-border bg-popover px-2.5 py-1.5 text-[0.6875rem] font-medium text-popover-foreground opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:scale-100 group-hover:opacity-100">
       <div>{count === 0 ? `No completions on ${label}` : `${count} solved · ${label}`}</div>
       {milestones?.map((m) => (
         <div
           key={m.label}
-          className={`mt-0.5 text-[9px] font-semibold ${
+          className={`mt-0.5 text-[0.625rem] font-semibold ${
             m.kind === "streak"
               ? "text-stat-orange"
               : m.kind === "best"
@@ -300,11 +301,11 @@ const HeatmapGridInner = ({ data }: { data: HeatmapDay[][] }) => {
     <>
       <div className="grid gap-[3px]" style={{ gridTemplateColumns: colTemplate }}>
         {/* Month label row */}
-        <div aria-hidden className="h-3" />
+        <div aria-hidden className="h-4" />
         {monthLabels.map((label, i) => (
           <div
             key={`m-${i}`}
-            className="animate-heatmap-fade-in truncate pb-0.5 text-center text-[10px] font-medium leading-none text-muted-foreground"
+            className="animate-heatmap-fade-in overflow-visible whitespace-nowrap pb-1 text-left text-[0.6875rem] font-medium leading-none text-muted-foreground"
             style={{ animationDelay: `${80 + i * 10}ms` }}
           >
             {label ?? ""}
@@ -314,7 +315,7 @@ const HeatmapGridInner = ({ data }: { data: HeatmapDay[][] }) => {
         {/* Day rows: weekday gutter + cells */}
         {WEEKDAY_LABELS.map((weekday, row) => (
           <Fragment key={row}>
-            <div className="flex items-center pr-1 text-[10px] font-medium leading-none text-muted-foreground">
+            <div className="flex items-center pr-1 text-[0.6875rem] font-medium leading-none text-muted-foreground">
               {weekday}
             </div>
             {data.map((week, wi) => {
@@ -332,7 +333,7 @@ const HeatmapGridInner = ({ data }: { data: HeatmapDay[][] }) => {
         ))}
       </div>
       <div
-        className="mt-3 flex animate-heatmap-fade-in flex-wrap items-center justify-end gap-x-4 gap-y-1.5 pl-7 text-[10px] text-muted-foreground/70"
+        className="mt-3 flex animate-heatmap-fade-in flex-wrap items-center justify-end gap-x-4 gap-y-1.5 pl-7 text-[0.6875rem] text-muted-foreground/70"
         style={{ animationDelay: "500ms" }}
       >
         <div className="flex items-center gap-1.5">
@@ -347,7 +348,7 @@ const HeatmapGridInner = ({ data }: { data: HeatmapDay[][] }) => {
           <span>More</span>
         </div>
         {hasMilestones && (
-          <div className="flex flex-wrap items-center gap-3 text-[9px]">
+          <div className="flex flex-wrap items-center gap-3 text-[0.625rem]">
             <span className="flex items-center gap-1">
               <span className="h-2 w-2 rounded-full bg-stat-orange ring-2 ring-stat-orange/50 ring-offset-1 ring-offset-background" />
               Streak

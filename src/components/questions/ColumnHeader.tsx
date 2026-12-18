@@ -8,6 +8,8 @@ interface ColumnHeaderProps {
   onSort?: (field: string) => void;
   dateField?: string;
   sticky?: boolean;
+  /** Width class of the row actions column, to line the header up with the rows. */
+  actionsClassName?: string;
 }
 
 const SortableColumn = ({
@@ -37,27 +39,25 @@ const SortableColumn = ({
       {isActive ? (
         isAsc ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />
       ) : (
-        <ArrowUpDown className="h-2.5 w-2.5 opacity-40" />
+        <ArrowUpDown className="h-3 w-3 opacity-50" />
       )}
     </button>
   );
 };
 
-const ColumnHeader = ({ currentPage, itemsPerPage, total, sort, onSort, dateField = "solvedAt", sticky }: ColumnHeaderProps) => (
+const ColumnHeader = ({ currentPage, itemsPerPage, total, sort, onSort, dateField = "solvedAt", sticky, actionsClassName = "w-16" }: ColumnHeaderProps) => (
   <div
-    className={`flex items-center justify-between px-4 py-2.5 text-[11px] font-medium text-muted-foreground/60 ${
+    className={`flex items-center justify-between px-4 py-2.5 text-xs font-medium text-muted-foreground ${
       sticky ? "glass-shell sticky top-0 z-10 border-b border-border/50" : "mb-1"
     }`}
   >
     <span>
       Showing {(currentPage - 1) * itemsPerPage + 1}–{Math.min(currentPage * itemsPerPage, total)} of {total}
     </span>
-    <div className="hidden md:flex items-center gap-4">
-      <SortableColumn label="Difficulty" field="difficulty" sort={sort} onSort={onSort} className="w-16" />
-      <span className="w-40 text-center">Category</span>
-      <span className="w-28 text-center">Source</span>
-      <SortableColumn label="Date" field={dateField} sort={sort} onSort={onSort} className="w-24" />
-      <span className="w-24" />
+    <div className="hidden lg:flex items-center gap-4">
+      <SortableColumn label="Difficulty" field="difficulty" sort={sort} onSort={onSort} className="w-20" />
+      <SortableColumn label="Date" field={dateField} sort={sort} onSort={onSort} className="w-20" />
+      <span className={actionsClassName} />
     </div>
   </div>
 );

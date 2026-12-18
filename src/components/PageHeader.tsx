@@ -32,7 +32,7 @@ const PageHeader = ({
           <h1 className="font-display text-base md:text-xl font-bold tracking-tight">{title}</h1>
           {count !== undefined && count > 0 && (
             <span
-              className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] md:text-xs font-semibold tabular-nums ${countColor}`}
+              className={`inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] md:text-xs font-semibold tabular-nums ${countColor}`}
             >
               {count}
             </span>

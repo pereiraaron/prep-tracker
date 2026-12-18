@@ -11,11 +11,11 @@ const DifficultyBar = ({ label, count, total, color }: { label: string; count: n
   const pct = total > 0 ? (count / total) * 100 : 0;
   return (
     <div className="flex items-center gap-2.5">
-      <span className="w-14 text-[11px] font-medium text-muted-foreground">{label}</span>
+      <span className="w-14 text-[0.6875rem] font-medium text-muted-foreground">{label}</span>
       <div className="flex-1 h-2 rounded-full bg-secondary overflow-hidden">
         <div className={`h-full rounded-full ${color} transition-all duration-500`} style={{ width: `${pct}%` }} />
       </div>
-      <span className="w-7 text-right text-[11px] font-semibold tabular-nums">{count}</span>
+      <span className="w-7 text-right text-[0.6875rem] font-semibold tabular-nums">{count}</span>
     </div>
   );
 };
@@ -54,33 +54,33 @@ const StatsSidebar = () => {
     <div className="space-y-4">
       {/* Quick stats */}
       <div className="glass-card rounded-2xl p-4">
-        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">Overview</h3>
+        <h3 className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground mb-3">Overview</h3>
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-lg glass-inset p-2.5 text-center">
             <div className="flex items-center justify-center gap-1.5 mb-1">
               <Target className="h-3 w-3 text-stat-green" />
-              <span className="text-[10px] font-medium text-muted-foreground">Solved</span>
+              <span className="text-[0.6875rem] font-medium text-muted-foreground">Solved</span>
             </div>
             <p className="font-display text-lg font-bold">{solved}</p>
           </div>
           <div className="rounded-lg glass-inset p-2.5 text-center">
             <div className="flex items-center justify-center gap-1.5 mb-1">
               <Flame className="h-3 w-3 text-stat-orange" />
-              <span className="text-[10px] font-medium text-muted-foreground">Streak</span>
+              <span className="text-[0.6875rem] font-medium text-muted-foreground">Streak</span>
             </div>
             <p className="font-display text-lg font-bold">{currentStreak}<span className="text-xs font-normal text-muted-foreground ml-0.5">d</span></p>
           </div>
           <div className="rounded-lg glass-inset p-2.5 text-center">
             <div className="flex items-center justify-center gap-1.5 mb-1">
               <Trophy className="h-3 w-3 text-stat-purple" />
-              <span className="text-[10px] font-medium text-muted-foreground">Best</span>
+              <span className="text-[0.6875rem] font-medium text-muted-foreground">Best</span>
             </div>
             <p className="font-display text-lg font-bold">{longestStreak}<span className="text-xs font-normal text-muted-foreground ml-0.5">d</span></p>
           </div>
           <div className="rounded-lg glass-inset p-2.5 text-center">
             <div className="flex items-center justify-center gap-1.5 mb-1">
               <TrendingUp className="h-3 w-3 text-stat-blue" />
-              <span className="text-[10px] font-medium text-muted-foreground">Backlog</span>
+              <span className="text-[0.6875rem] font-medium text-muted-foreground">Backlog</span>
             </div>
             <p className="font-display text-lg font-bold">{overview?.backlogCount ?? 0}</p>
           </div>
@@ -89,14 +89,14 @@ const StatsSidebar = () => {
 
       {/* Difficulty breakdown */}
       <div className="glass-card rounded-2xl p-4">
-        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">Difficulty</h3>
+        <h3 className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground mb-3">Difficulty</h3>
         <div className="space-y-2.5">
           <DifficultyBar label="Easy" count={easyCount} total={diffTotal} color="bg-emerald-500" />
           <DifficultyBar label="Medium" count={mediumCount} total={diffTotal} color="bg-amber-500" />
           <DifficultyBar label="Hard" count={hardCount} total={diffTotal} color="bg-red-500" />
         </div>
         {diffTotal > 0 && (
-          <div className="mt-3 flex items-center justify-between text-[10px] text-muted-foreground/60 border-t border-border pt-2.5">
+          <div className="mt-3 flex items-center justify-between text-[0.6875rem] text-muted-foreground border-t border-border pt-2.5">
             <span>Total with difficulty</span>
             <span className="font-semibold">{diffTotal}</span>
           </div>
@@ -106,7 +106,7 @@ const StatsSidebar = () => {
       {/* Category breakdown */}
       {topCategories.length > 0 && (
         <div className="glass-card rounded-2xl p-4">
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">Top Categories</h3>
+          <h3 className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground mb-3">Top Categories</h3>
           <div className="space-y-2">
             {topCategories.map((cat) => {
               const dotCls = CATEGORY_DOT_COLORS[cat.category] || "bg-muted-foreground";
@@ -124,7 +124,7 @@ const StatsSidebar = () => {
           </div>
           <Link
             to="/stats"
-            className="mt-3 flex items-center justify-center gap-1 rounded-lg border border-border py-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+            className="mt-3 flex items-center justify-center gap-1 rounded-lg border border-border py-1.5 text-[0.6875rem] font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
           >
             View all stats
           </Link>
@@ -134,7 +134,7 @@ const StatsSidebar = () => {
       {/* Sources breakdown */}
       {topSources.length > 0 && (
         <div className="glass-card rounded-2xl p-4">
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">Sources</h3>
+          <h3 className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground mb-3">Sources</h3>
           <div className="space-y-2">
             {topSources.map((src) => {
               const label = SOURCE_LABEL[src.source] || src.source;
@@ -143,7 +143,7 @@ const StatsSidebar = () => {
                 <div key={src.source} className="space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium">{label}</span>
-                    <span className="text-[11px] font-semibold tabular-nums text-muted-foreground">{src.count}</span>
+                    <span className="text-[0.6875rem] font-semibold tabular-nums text-muted-foreground">{src.count}</span>
                   </div>
                   <div className="h-1.5 rounded-full bg-secondary overflow-hidden">
                     <div

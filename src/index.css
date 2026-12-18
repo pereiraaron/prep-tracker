@@ -96,7 +96,7 @@
   --secondary-foreground: 224 32% 12%;
 
   --muted: 220 14% 94%;
-  --muted-foreground: 220 10% 42%;
+  --muted-foreground: 220 11% 38%;
 
   --accent: 226 72% 52%;
   --accent-foreground: 0 0% 100%;
@@ -104,8 +104,8 @@
   --destructive: 0 72% 50%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 220 14% 90%;
-  --input: 220 14% 90%;
+  --border: 220 14% 88%;
+  --input: 220 14% 86%;
   --ring: 226 72% 52%;
 
   --radius: 0.875rem;
@@ -134,12 +134,12 @@
   --glass-blur: 16px;
   --glass-blur-shell: 20px;
   --glass-saturate: 1.12;
-  --glass-bg: 0 0% 100% / 0.58;
-  --glass-bg-shell: 0 0% 100% / 0.72;
+  --glass-bg: 0 0% 100% / 0.86;
+  --glass-bg-shell: 0 0% 100% / 0.85;
   --glass-bg-inset: 220 20% 99% / 0.5;
   --glass-border: 0 0% 100% / 0.7;
-  --glass-border-strong: 220 16% 82% / 0.55;
-  --glass-shadow: 0 1px 2px rgb(15 23 42 / 0.03), 0 8px 24px -12px rgb(15 23 42 / 0.1);
+  --glass-border-strong: 220 16% 84% / 0.9;
+  --glass-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -14px rgb(15 23 42 / 0.12);
   --glass-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.65);
 }
 
@@ -160,7 +160,7 @@
   --secondary-foreground: 220 18% 94%;
 
   --muted: 226 18% 12%;
-  --muted-foreground: 220 10% 58%;
+  --muted-foreground: 220 12% 66%;
 
   --accent: 226 78% 64%;
   --accent-foreground: 0 0% 100%;
@@ -168,8 +168,8 @@
   --destructive: 0 62% 50%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 226 16% 14%;
-  --input: 226 16% 14%;
+  --border: 226 16% 17%;
+  --input: 226 16% 19%;
   --ring: 226 78% 64%;
 
   --stat-blue: 208 85% 62%;
@@ -195,11 +195,11 @@
   --glass-blur: 16px;
   --glass-blur-shell: 20px;
   --glass-saturate: 1.1;
-  --glass-bg: 226 22% 12% / 0.52;
+  --glass-bg: 226 22% 11% / 0.8;
   --glass-bg-shell: 226 26% 8% / 0.7;
   --glass-bg-inset: 226 18% 16% / 0.4;
-  --glass-border: 0 0% 100% / 0.06;
-  --glass-border-strong: 0 0% 100% / 0.09;
+  --glass-border: 0 0% 100% / 0.08;
+  --glass-border-strong: 0 0% 100% / 0.11;
   --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 32px -16px rgb(0 0 0 / 0.5);
   --glass-highlight: inset 0 1px 0 0 hsl(0 0% 100% / 0.06);
 }
@@ -233,6 +233,15 @@
 
 button, [role="button"], a, select, summary, [type="checkbox"], [type="radio"] {
   cursor: pointer;
+}
+
+/*
+ * Fluid root size for large screens: 16px up to 2048px wide, then growing to
+ * ~18px at 2560 (1440p, or 4K at 150%) and ~23px on an unscaled 4K display.
+ * Everything sized in rem scales with it, so the UI keeps its proportions.
+ */
+html {
+  font-size: clamp(100%, calc(0.5rem + 0.390625vw), 150%);
 }
 
 body {
@@ -455,24 +464,9 @@ h1, h2, h3, h4, h5, h6 {
   .animate-heatmap-milestone,
   .animate-slide-up,
   .animate-list-in,
-  .animate-fade-in,
-  .tip-glow,
-  .tip-glow-fast {
+  .animate-fade-in {
     animation: none;
   }
-}
-
-@keyframes tip-pulse {
-  0%, 100% { box-shadow: inset 3px 0 0 var(--tip-color); }
-  50% { box-shadow: inset 3px 0 8px var(--tip-color); }
-}
-
-.tip-glow {
-  animation: tip-pulse 4s ease-in-out infinite;
-}
-
-.tip-glow-fast {
-  animation: tip-pulse 2s ease-in-out infinite;
 }
 
 /* Selection color */

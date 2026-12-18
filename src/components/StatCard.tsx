@@ -19,10 +19,10 @@ const StatCard = ({
   trendLabel = "vs last week",
   sublabel,
 }: StatCardProps) => (
-  <div className="glass-card glass-lift group rounded-2xl p-4 md:p-5">
+  <div className="glass-card group rounded-2xl p-4 md:p-5">
     <div className="flex items-start justify-between gap-2">
       <div className="min-w-0">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/65">
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
           {label}
         </p>
         <div className="mt-1.5 flex flex-col items-start gap-1 sm:flex-row sm:items-baseline sm:gap-2 sm:flex-wrap">
@@ -31,7 +31,7 @@ const StatCard = ({
           </p>
           {trend !== undefined && trend !== 0 && (
             <span
-              className={`inline-flex items-center gap-0.5 text-[10px] font-semibold ${
+              className={`inline-flex items-center gap-0.5 text-xs font-semibold ${
                 trend > 0 ? "text-stat-green" : "text-muted-foreground"
               }`}
             >
@@ -41,12 +41,12 @@ const StatCard = ({
             </span>
           )}
           {sublabel && (trend === undefined || trend === 0) && (
-            <span className="text-[10px] font-medium text-muted-foreground/70">{sublabel}</span>
+            <span className="text-xs font-medium text-muted-foreground">{sublabel}</span>
           )}
         </div>
       </div>
       <div
-        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-black/5 dark:ring-white/10 transition-transform duration-300 group-hover:scale-105 ${color}`}
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-black/5 dark:ring-white/10 ${color}`}
       >
         <Icon className="h-5 w-5" />
       </div>

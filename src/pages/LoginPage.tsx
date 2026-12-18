@@ -60,7 +60,7 @@ const LoginPage = () => {
                 Email
               </Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/40" />
+                <Mail className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
                   id="login-email"
                   name="email"
@@ -79,7 +79,7 @@ const LoginPage = () => {
                 Password
               </Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/40" />
+                <Lock className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
                   id="login-password"
                   name="password"
@@ -114,8 +114,8 @@ const LoginPage = () => {
             <div className="absolute inset-0 flex items-center">
               <span className="w-full border-t border-border/70" />
             </div>
-            <div className="relative flex justify-center text-[10px] uppercase tracking-[0.14em]">
-              <span className="bg-transparent px-3 text-muted-foreground/50 backdrop-blur-sm">
+            <div className="relative flex justify-center text-[0.6875rem] uppercase tracking-[0.14em]">
+              <span className="bg-transparent px-3 text-muted-foreground backdrop-blur-sm">
                 or continue with
               </span>
             </div>

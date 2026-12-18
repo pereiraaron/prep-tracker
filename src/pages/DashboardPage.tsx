@@ -113,28 +113,20 @@ const Dashboard = () => {
               <Lightbulb className="h-4 w-4 text-primary" />
               <h2 className="font-display text-sm font-semibold">Tips</h2>
             </div>
-            <div className="space-y-2">
-              {tips.map((tip, i) => {
-                const color = `hsl(var(${
-                  tip.priority === "high" ? "--destructive" : tip.priority === "medium" ? "--stat-orange" : "--stat-green"
-                }))`;
-                return (
-                  <div
-                    key={i}
-                    className={`glass-inset rounded-lg pl-4 pr-3.5 py-2.5 ${
-                      tip.priority === "high" ? "tip-glow-fast" : tip.priority === "medium" ? "tip-glow" : ""
+            <ul className="divide-y divide-border/60">
+              {tips.map((tip, i) => (
+                <li key={i} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
+                  <span
+                    aria-hidden
+                    className={`mt-[0.4375rem] h-2 w-2 shrink-0 rounded-full ${
+                      tip.priority === "high" ? "bg-destructive" : tip.priority === "medium" ? "bg-stat-orange" : "bg-stat-green"
                     }`}
-                    style={{
-                      border: `1px solid color-mix(in srgb, ${color} 20%, transparent)`,
-                      boxShadow: `inset 3px 0 0 ${color}`,
-                      ["--tip-color" as string]: color,
-                    }}
-                  >
-                    <p className="text-[13px] leading-relaxed text-foreground/85">{tip.text}</p>
-                  </div>
-                );
-              })}
-            </div>
+                  />
+                  <span className="sr-only">{tip.priority} priority:</span>
+                  <p className="text-sm leading-relaxed text-foreground/85">{tip.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </StaggerSection>
       )}
@@ -160,7 +152,7 @@ const Dashboard = () => {
               <div className="py-14 text-center">
                 <BookOpen className="mx-auto mb-3 h-8 w-8 text-muted-foreground/20" />
                 <p className="font-display font-semibold text-sm">Nothing here yet</p>
-                <p className="mt-1 text-xs text-muted-foreground/70">Start solving questions and they'll show up here</p>
+                <p className="mt-1 text-xs text-muted-foreground">Start solving questions and they'll show up here</p>
               </div>
             ) : (
               <div className="divide-y divide-border/70">

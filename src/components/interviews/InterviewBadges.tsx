@@ -6,7 +6,7 @@ import {
   type InterviewType,
 } from "@api/interviews";
 
-const BASE = "inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold leading-none";
+const BASE = "inline-flex items-center rounded-md border px-1.5 py-0.5 text-[0.6875rem] font-semibold leading-none";
 
 const OUTCOME_COLORS: Record<InterviewOutcome, string> = {
   awaiting: "bg-stat-yellow/10 text-stat-yellow border-stat-yellow/20",

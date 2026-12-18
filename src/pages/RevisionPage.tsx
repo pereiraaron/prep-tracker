@@ -70,7 +70,7 @@ const RevisionPage = () => {
           <Filter className="h-3.5 w-3.5" />
           {showFilters ? "Hide filters" : "Filter by category or difficulty"}
           {hasFilters && (
-            <span className="ml-1 rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+            <span className="ml-1 rounded-full bg-primary/10 px-1.5 py-0.5 text-[0.6875rem] font-semibold text-primary">
               {[categoryFilter, difficultyFilter].filter(Boolean).length}
             </span>
           )}
@@ -185,7 +185,7 @@ const RevisionPage = () => {
                     {q.difficulty && <DifficultyBadge value={q.difficulty} />}
                     {q.category && <CategoryBadge value={q.category} />}
                     {q.solvedAt && (
-                      <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
+                      <span className="flex items-center gap-1 text-[0.6875rem] text-muted-foreground">
                         <Calendar className="h-2.5 w-2.5" />
                         {formatDate(q.solvedAt)}
                       </span>

@@ -8,7 +8,7 @@ import { EditorView } from "@codemirror/view";
 
 const langExtensions = [javascript({ jsx: true, typescript: true }), python(), java(), cpp()];
 const editorBaseTheme = EditorView.theme({
-  "&": { borderRadius: "0 0 12px 12px", fontSize: "13px" },
+  "&": { borderRadius: "0 0 0.75rem 0.75rem", fontSize: "0.8125rem" },
   "&.cm-focused": { outline: "none" },
   ".cm-scroller": { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" },
   ".cm-gutters": { borderRight: "1px solid rgba(255,255,255,0.05)" },
@@ -29,8 +29,8 @@ const CodeEditor = ({
   onChange,
   editable = false,
   readOnly = true,
-  minHeight = "120px",
-  maxHeight = "600px",
+  minHeight = "7.5rem",
+  maxHeight = "37.5rem",
   placeholder,
 }: CodeEditorProps) => (
   <CodeMirror

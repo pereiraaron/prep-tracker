@@ -139,7 +139,7 @@ const InterviewsPage = () => {
         />
       ) : (
         <div className="glass-card overflow-hidden rounded-2xl">
-          <div className="border-b border-border px-4 py-2 text-[11px] font-medium text-muted-foreground/60">
+          <div className="border-b border-border px-4 py-2 text-[0.6875rem] font-medium text-muted-foreground">
             {interviews.length < total ? `Showing ${interviews.length} of ${total}` : `${total} interview${total === 1 ? "" : "s"}`}
           </div>
           <div className="divide-y divide-border/50">

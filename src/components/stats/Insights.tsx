@@ -48,7 +48,7 @@ const InsightsSection = ({ insights }: { insights: InsightsData }) => {
                       }}
                     />
                   </div>
-                  <p className="text-[10px] text-muted-foreground mt-1">{m.progress}</p>
+                  <p className="text-[0.6875rem] text-muted-foreground mt-1">{m.progress}</p>
                 </div>
               );
             })}
